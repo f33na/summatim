@@ -1,0 +1,223 @@
+/*
+ * Summatim design tokens. The host app sets --font-inter and --font-serif-display (next/font).
+ */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif-display), ui-serif, Georgia, "Times New Roman", serif;
+
+  --color-blue-300: #1b51ff;
+  --color-blue-500: #0066c5;
+  --color-blue-700: #002664;
+  --color-blue-800: #00163b;
+  --color-blue-900: #000c1f;
+  --color-red-300: #ff7f7b;
+  --color-red-600: #d80007;
+  --color-red-700: #ab0006;
+  --color-yellow-300: #e7a800;
+  --color-yellow-900: #8e5e00;
+  --color-green: #34c759;
+  --color-green-600: #007f26;
+  --color-white: #fff;
+  --color-black: #000;
+
+  --tracking-tight: -0.03em;
+  --tracking-display: -0.035em;
+
+  --radius-8: 8px;
+  --radius-16: 16px;
+  --radius-24: 24px;
+  --radius-32: 32px;
+  --radius-40: 40px;
+  --radius-pill: 9999px;
+  --radius-surface: var(--radius-32);
+  --radius-control: var(--radius-8);
+
+  --scale-press: 0.98;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --z-index-scrim: 99;
+  --z-index-modal: 100;
+  --blur-scrim: 8px;
+  --blur-frost: 25px;
+  --breakpoint-mobile: 768px;
+  --container-dialog-xs: 432px;
+  --container-dialog-sm: 480px;
+  --container-dialog-md: 660px;
+  --container-dialog-lg: 888px;
+
+  --animate-dot-pulse: dot-pulse 1.2s ease-in-out infinite;
+
+  @keyframes dot-pulse {
+    0%,
+    100% {
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+/* Semantic colors. Inline, so that utilities read the variables that the theme blocks switch. */
+@theme inline {
+  --color-background-primary: var(--sm-bg);
+  --color-background-primary-invert: var(--sm-text);
+  --color-background-secondary: color-mix(in srgb, var(--sm-tint) 10%, transparent);
+  --color-background-tertiary: color-mix(in srgb, var(--sm-tint) 5%, transparent);
+  --color-page: var(--sm-page);
+  --color-text-primary: var(--sm-text);
+  --color-text-primary-invert: var(--sm-bg);
+  --color-text-secondary: color-mix(in srgb, var(--sm-text) 68%, transparent);
+  --color-text-tertiary: color-mix(in srgb, var(--sm-text) 45%, transparent);
+  --color-text-disabled: color-mix(in srgb, var(--sm-text) 25%, transparent);
+  --color-text-on-brand: #fff;
+  --color-border-primary: color-mix(in srgb, var(--sm-text) 85%, transparent);
+  --color-border-secondary: color-mix(in srgb, var(--sm-text) 45%, transparent);
+  --color-border-tertiary: color-mix(in srgb, var(--sm-text) 10%, transparent);
+  --color-border-quaternary: color-mix(in srgb, var(--sm-text) 5%, transparent);
+  --color-accent: var(--sm-accent);
+  --color-scrim: var(--sm-scrim);
+  --color-success: var(--sm-success);
+  --color-success-surface: color-mix(in srgb, var(--color-green) 12%, var(--sm-bg));
+  --color-warning: var(--sm-warning);
+  --color-warning-surface: color-mix(in srgb, var(--color-yellow-300) 14%, var(--sm-bg));
+  --color-destructive: var(--sm-destructive);
+  --color-destructive-surface: color-mix(in srgb, var(--color-red-600) 10%, var(--sm-bg));
+  --color-destructive-surface-text: var(--sm-destructive-text);
+  --color-notice-error-text: var(--sm-destructive-text);
+  --color-notice-error-surface: color-mix(in srgb, var(--color-red-600) 7%, var(--sm-bg));
+  --color-notice-info-text: var(--sm-accent);
+  --color-notice-info-surface: color-mix(in srgb, var(--color-blue-500) 8%, var(--sm-bg));
+  --shadow-elevation-1: 0 10px 40px 0 var(--sm-shadow);
+  --shadow-elevation-2: 0 18px 60px -8px var(--sm-shadow-strong);
+  --shadow-widget: 0 0 0 1px color-mix(in srgb, var(--sm-text) 6%, transparent), 0 2px 10px var(--sm-shadow);
+  --shadow-modal: 0 24px 80px -12px var(--sm-shadow-strong);
+  --shadow-focus-ring: 0 0 0 2px var(--sm-bg), 0 0 0 4px var(--sm-ring);
+}
+
+:root {
+  color-scheme: light;
+  --sm-page: #f3f6fb;
+  --sm-bg: #fff;
+  --sm-text: #000c1f;
+  --sm-tint: #002664;
+  --sm-accent: #0057ab;
+  --sm-ring: #0066c5;
+  --sm-scrim: #000c1f66;
+  --sm-shadow: #010e2414;
+  --sm-shadow-strong: #010e2433;
+  --sm-success: #007f26;
+  --sm-warning: #8e5e00;
+  --sm-destructive: #d80007;
+  --sm-destructive-text: #ab0006;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* The deep brand blue is too dim on a dark page. */
+  --color-blue-700: #0066c5;
+  --color-blue-800: #1a75d0;
+  --sm-page: #07090e;
+  --sm-bg: #10141d;
+  --sm-text: #f4f7fc;
+  --sm-tint: #8ab8ff;
+  --sm-accent: #66aef5;
+  --sm-ring: #8ac2ff;
+  --sm-scrim: #000000b3;
+  --sm-shadow: #00000059;
+  --sm-shadow-strong: #000000a6;
+  --sm-success: #35c862;
+  --sm-warning: #e99b00;
+  --sm-destructive: #ff5252;
+  --sm-destructive-text: #ff7f7b;
+}
+
+@utility type-heading-s {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-display);
+}
+@utility type-body-m {
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+@utility type-body-m-emphasis {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+@utility type-label-s {
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+@utility type-label-m {
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+@utility z-scrim {
+  z-index: var(--z-index-scrim);
+}
+@utility z-modal {
+  z-index: var(--z-index-modal);
+}
+
+@utility text-shimmer {
+  --spread: 3em;
+  color: transparent;
+  background-image:
+    linear-gradient(90deg, transparent calc(50% - var(--spread)), var(--color-text-primary), transparent calc(50% + var(--spread))),
+    linear-gradient(var(--color-text-tertiary), var(--color-text-tertiary));
+  background-repeat: no-repeat;
+  background-size:
+    250% 100%,
+    auto;
+  background-clip: text;
+  animation: text-shimmer 1.8s linear infinite;
+}
+
+/* Children enter one after another. The Stagger component sets --stagger-index. */
+.stagger-entrance > * {
+  animation: stagger-in var(--stagger-duration, 0.7s) var(--ease-entrance) both;
+  animation-delay: calc((var(--stagger-index, 0) + var(--stagger-start, 0)) * var(--stagger-delay, 0.09s));
+}
+
+@keyframes text-shimmer {
+  from {
+    background-position: 100%;
+  }
+  to {
+    background-position: 0%;
+  }
+}
+
+@keyframes stagger-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .text-shimmer {
+    color: var(--color-text-primary);
+    background: none;
+  }
+}

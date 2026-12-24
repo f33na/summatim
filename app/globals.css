@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "@summatim/ui/theme.css";
+@source "../packages/ui/src";
+
+@layer base {
+  :root {
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--color-border-secondary) transparent;
+  }
+
+  body {
+    background: var(--color-page);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: anywhere;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-blue-500) 30%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sm-ring);
+    outline-offset: 2px;
+  }
+
+  kbd {
+    font-family: inherit;
+    border: 1px solid var(--color-border-tertiary);
+    border-radius: 6px;
+    padding: 0.1rem 0.4rem;
+  }
+}
+
+@layer components {
+  .composer {
+    view-transition-name: composer;
+  }
+
+  .skeleton {
+    display: block;
+    border-radius: var(--radius-8);
+    background: var(--color-background-secondary);
+    animation: breathe 1.4s ease-in-out infinite alternate;
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 450ms;
+  animation-timing-function: var(--ease-out-quint);
+}
+
+@keyframes breathe {
+  to {
+    opacity: 0.45;
+  }
+}
