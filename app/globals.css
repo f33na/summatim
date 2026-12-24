@@ -38,6 +38,18 @@
     view-transition-name: composer;
   }
 
+  .result-card {
+    view-transition-name: result-card;
+  }
+
+  /* A calm sky: two soft light sources over a vertical fade. CSS only. */
+  .sky {
+    background:
+      radial-gradient(60% 45% at 18% 30%, var(--sm-sky-light), transparent 70%),
+      radial-gradient(55% 40% at 85% 55%, var(--sm-sky-light), transparent 70%),
+      linear-gradient(180deg, var(--sm-sky-top), var(--sm-sky-middle) 45%, var(--sm-sky-bottom));
+  }
+
   .skeleton {
     display: block;
     border-radius: var(--radius-8);
@@ -49,6 +61,35 @@
 ::view-transition-group(*) {
   animation-duration: 450ms;
   animation-timing-function: var(--ease-out-quint);
+}
+
+/* The field changes its proportions on the way, so two cross-faded snapshots of it would
+   show as a double. The new one covers the old one from the first frame. */
+::view-transition-old(composer) {
+  animation-duration: 120ms;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(composer) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* A retry: the error leaves first, then the loading state comes in. */
+::view-transition-old(result-card) {
+  animation: result-out 180ms ease-in both;
+}
+
+::view-transition-new(result-card) {
+  animation: rich-in 320ms var(--ease-out-quint) 140ms both;
+}
+
+@keyframes result-out {
+  to {
+    opacity: 0;
+    filter: blur(calc(6px * var(--motion-blur-scale)));
+    transform: translateY(-6px);
+  }
 }
 
 @keyframes breathe {

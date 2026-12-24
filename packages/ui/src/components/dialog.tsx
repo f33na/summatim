@@ -78,9 +78,9 @@ export function DialogContent({
         data-slot="dialog-content"
         className={cn(
           "fixed top-1/2 left-1/2 z-modal max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-24 bg-background-primary p-6 text-text-primary shadow-modal outline-none mobile:rounded-surface",
-          "transition-[opacity,scale,translate] duration-250 ease-out-quint motion-reduce:transition-none",
-          "data-starting-style:translate-y-[calc(-50%+12px)] data-starting-style:scale-96 data-starting-style:opacity-0",
-          "data-ending-style:translate-y-[calc(-50%+12px)] data-ending-style:scale-96 data-ending-style:opacity-0",
+          "origin-top transition-[opacity,scale,translate,filter] duration-460 ease-out-quint motion-reduce:transition-none",
+          "data-starting-style:translate-y-[calc(-50%+10px)] data-starting-style:scale-99 data-starting-style:opacity-0 data-starting-style:blur-[calc(6px*var(--motion-blur-scale,1))]",
+          "data-ending-style:translate-y-[calc(-50%+10px)] data-ending-style:scale-99 data-ending-style:opacity-0 data-ending-style:duration-200",
           sizeClasses[size],
           className,
         )}

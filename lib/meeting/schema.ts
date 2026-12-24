@@ -42,10 +42,15 @@ export const taskSchema = z.object({
   deadline: optionalDetail,
 });
 
-export const summarySchema = z.object({
-  summary: z.string().trim().min(1),
-  tasks: z.array(taskSchema),
-});
+export const summarySchema = z
+  .object({
+    // False when the text is no meeting: nothing in it was discussed or decided.
+    hasContent: z.boolean(),
+    summary: z.string().trim().min(1),
+    tasks: z.array(taskSchema),
+  })
+  // A text without a meeting cannot have tasks, whatever the model says.
+  .transform((answer) => (answer.hasContent ? answer : { ...answer, tasks: [] }));
 
 export type Task = z.infer<typeof taskSchema>;
 export type MeetingSummary = z.infer<typeof summarySchema>;

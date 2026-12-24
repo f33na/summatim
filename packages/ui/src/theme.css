@@ -1,9 +1,8 @@
 /*
- * Summatim design tokens. The host app sets --font-inter and --font-serif-display (next/font).
+ * Summatim design tokens. The host app sets --font-inter (next/font).
  */
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-serif-display), ui-serif, Georgia, "Times New Roman", serif;
 
   --color-blue-300: #1b51ff;
   --color-blue-500: #0066c5;
@@ -98,7 +97,11 @@
 
 :root {
   color-scheme: light;
-  --sm-page: #f3f6fb;
+  --sm-page: #fff;
+  --sm-sky-top: #a9c8ee;
+  --sm-sky-middle: #d3e4f7;
+  --sm-sky-bottom: #eef4fc;
+  --sm-sky-light: #ffffffb3;
   --sm-bg: #fff;
   --sm-text: #000c1f;
   --sm-tint: #002664;
@@ -118,7 +121,11 @@
   /* The deep brand blue is too dim on a dark page. */
   --color-blue-700: #0066c5;
   --color-blue-800: #1a75d0;
-  --sm-page: #07090e;
+  --sm-page: #05070c;
+  --sm-sky-top: #102c55;
+  --sm-sky-middle: #0b1a33;
+  --sm-sky-bottom: #090e1a;
+  --sm-sky-light: #3f7fd633;
   --sm-bg: #10141d;
   --sm-text: #f4f7fc;
   --sm-tint: #8ab8ff;
@@ -134,10 +141,10 @@
 }
 
 @utility type-heading-s {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  line-height: 1.15;
-  letter-spacing: var(--tracking-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-tight);
 }
 @utility type-body-m {
   font-size: 1rem;
@@ -180,10 +187,12 @@
   animation: text-shimmer 1.8s linear infinite;
 }
 
-/* Children enter one after another. The Stagger component sets --stagger-index. */
-.stagger-entrance > * {
-  animation: stagger-in var(--stagger-duration, 0.7s) var(--ease-entrance) both;
-  animation-delay: calc((var(--stagger-index, 0) + var(--stagger-start, 0)) * var(--stagger-delay, 0.09s));
+/*
+ * Motion. Everything that moves is declared for people who did not ask for less motion.
+ * --motion-blur-scale turns the blur down without touching the rest.
+ */
+:root {
+  --motion-blur-scale: 1;
 }
 
 @keyframes text-shimmer {
@@ -195,25 +204,75 @@
   }
 }
 
-@keyframes stagger-in {
+@media (prefers-reduced-motion: no-preference) {
+  /* Page load: the headline first, then each .enter-item after --enter-delay. */
+  .enter-hero {
+    animation: hero-in var(--enter-duration, 0.9s) var(--ease-out-quint) backwards;
+  }
+  .enter-item {
+    animation: item-in var(--enter-duration, 0.9s) var(--ease-out-quint) var(--enter-delay, 0s) backwards;
+  }
+
+  /* Content that a state change adds to the page. It is in the DOM and announced at once. */
+  .enter-rich {
+    transform-origin: top;
+    transition-property: opacity, filter, transform;
+    transition-duration: 0.46s;
+    transition-timing-function: var(--ease-out-quint);
+    transition-delay: var(--enter-delay, 0s);
+
+    @starting-style {
+      opacity: 0;
+      filter: blur(calc(6px * var(--motion-blur-scale)));
+      transform: translateY(10px) scale(0.99);
+    }
+  }
+
+  /* Children enter one after another. The Stagger component sets --stagger-index. */
+  .stagger-entrance > * {
+    transform-origin: top;
+    animation: rich-in var(--stagger-duration, 0.46s) var(--ease-out-quint) backwards;
+    animation-delay: calc((var(--stagger-index, 0) + var(--stagger-start, 0)) * var(--stagger-delay, 0.09s));
+  }
+}
+
+@keyframes hero-in {
   from {
     opacity: 0;
-    filter: blur(8px);
-    transform: translateY(16px);
+    filter: blur(calc(8px * var(--motion-blur-scale)));
+    transform: translateY(8px);
   }
-  to {
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    filter: blur(calc(12px * var(--motion-blur-scale)));
+    transform: translateY(24px) scale(0.97);
+  }
+  35% {
     opacity: 1;
-    filter: none;
-    transform: none;
+  }
+}
+
+@keyframes rich-in {
+  from {
+    opacity: 0;
+    filter: blur(calc(6px * var(--motion-blur-scale)));
+    transform: translateY(10px) scale(0.99);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-blur-scale: 0;
+  }
   *,
   *::before,
   *::after {
     animation: none !important;
     transition-duration: 0s !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
   .text-shimmer {

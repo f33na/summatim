@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 
 import { errorResponseSchema, type ErrorCode } from "@/lib/meeting/errors";
+import { resultLanguage, type ResultLanguage } from "@/lib/meeting/language";
 import { summarySchema, type MeetingSummary } from "@/lib/meeting/schema";
 import type { Settings } from "@/lib/meeting/settings";
 
@@ -10,7 +11,7 @@ export type SummarizeState =
   | { status: "idle" }
   | { status: "loading" }
   | { status: "error"; code: ErrorCode }
-  | { status: "success"; result: MeetingSummary; id: number };
+  | { status: "success"; result: MeetingSummary; language: ResultLanguage; id: number };
 
 // Longer than the server timeout, so the server's answer wins.
 const CLIENT_TIMEOUT_MS = 65_000;
@@ -33,9 +34,8 @@ async function requestSummary(text: string, settings: Settings, id: number): Pro
     }
 
     const result = summarySchema.safeParse(body).data;
-    return result
-      ? { status: "success", result, id }
-      : { status: "error", code: "INVALID_ANSWER" };
+    if (!result) return { status: "error", code: "INVALID_ANSWER" };
+    return { status: "success", result, language: resultLanguage(settings.language, result), id };
   } catch (error) {
     const timedOut = error instanceof DOMException && error.name === "TimeoutError";
     return { status: "error", code: timedOut ? "TIMEOUT" : "NETWORK" };

@@ -88,7 +88,7 @@ describe("POST /api/summarize input", () => {
 
 describe("POST /api/summarize provider", () => {
   it("returns the validated result", async () => {
-    const result = { summary: "Итог.", tasks: [{ title: "Сделать", assignee: null, deadline: null }] };
+    const result = { hasContent: true, summary: "Итог.", tasks: [{ title: "Сделать", assignee: null, deadline: null }] };
     fetchMock.mockResolvedValue(completion(JSON.stringify(result)));
 
     const response = await post({ text: "Текст встречи" });
@@ -122,7 +122,7 @@ describe("POST /api/summarize provider", () => {
   it.each([
     ["not JSON", completion("oops")],
     ["the wrong shape", completion('{"summary": 1}')],
-    ["a cut answer", completion('{"summary": "a", "tasks": []}', "length")],
+    ["a cut answer", completion('{"hasContent": true, "summary": "a", "tasks": []}', "length")],
     ["an unknown envelope", Response.json({ hello: 1 })],
   ])("maps a model answer with %s", async (_name, upstream) => {
     fetchMock.mockResolvedValue(upstream);
@@ -152,7 +152,7 @@ describe("POST /api/summarize provider", () => {
   });
 
   const sentBody = () => JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
-  const emptyAnswer = () => completion('{"summary": "a", "tasks": []}');
+  const emptyAnswer = () => completion('{"hasContent": true, "summary": "a", "tasks": []}');
 
   it.each(["deepseek-v4-pro", "deepseek-flash"])("sends the chosen model %s", async (model) => {
     vi.stubEnv("DEEPSEEK_MODEL", "from-env");

@@ -1,6 +1,6 @@
+import { RESULT_LABELS } from "./labels";
+import type { ResultLanguage } from "./language";
 import type { MeetingSummary, Task } from "./schema";
-
-export const NO_TASKS_TEXT = "На встрече задачи не обсуждались";
 
 // Models sometimes add list markers although the prompt asks for none.
 const MARKER = /^\s*(?:[-–—•*]|\d{1,2}[.)])\s+/;
@@ -16,22 +16,26 @@ function formatSummary(summary: string): string {
   return points.length > 1 ? points.map((point) => `- ${point}`).join("\n") : summary;
 }
 
-function formatTask({ title, assignee, deadline }: Task): string {
+function formatTask({ title, assignee, deadline }: Task, due: string): string {
   const head = assignee ? `${assignee}: ${title}` : title;
-  return deadline ? `- ${head} (срок: ${deadline})` : `- ${head}`;
+  return deadline ? `- ${head} (${due}: ${deadline})` : `- ${head}`;
 }
 
-export function toPlainText({ summary, tasks }: MeetingSummary): string {
-  const list = tasks.length > 0 ? tasks.map(formatTask).join("\n") : NO_TASKS_TEXT;
-  return `Резюме встречи\n${formatSummary(summary)}\n\nЗадачи\n${list}`;
+type Content = Pick<MeetingSummary, "summary" | "tasks">;
+
+export function toPlainText({ summary, tasks }: Content, language: ResultLanguage): string {
+  const labels = RESULT_LABELS[language];
+  const list = tasks.length > 0 ? tasks.map((task) => formatTask(task, labels.due)).join("\n") : labels.noTasks;
+  return `${labels.summary}\n${formatSummary(summary)}\n\n${labels.tasks}\n${list}`;
 }
 
-function markdownTask({ title, assignee, deadline }: Task): string {
-  const details = [assignee && `**${assignee}**`, deadline && `срок: ${deadline}`].filter(Boolean);
+function markdownTask({ title, assignee, deadline }: Task, due: string): string {
+  const details = [assignee && `**${assignee}**`, deadline && `${due}: ${deadline}`].filter(Boolean);
   return details.length > 0 ? `- [ ] ${title} — ${details.join(", ")}` : `- [ ] ${title}`;
 }
 
-export function toMarkdown({ summary, tasks }: MeetingSummary): string {
-  const list = tasks.length > 0 ? tasks.map(markdownTask).join("\n") : NO_TASKS_TEXT;
-  return `## Резюме встречи\n\n${formatSummary(summary)}\n\n## Задачи\n\n${list}`;
+export function toMarkdown({ summary, tasks }: Content, language: ResultLanguage): string {
+  const labels = RESULT_LABELS[language];
+  const list = tasks.length > 0 ? tasks.map((task) => markdownTask(task, labels.due)).join("\n") : labels.noTasks;
+  return `## ${labels.summary}\n\n${formatSummary(summary)}\n\n## ${labels.tasks}\n\n${list}`;
 }

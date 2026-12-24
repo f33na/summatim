@@ -33,8 +33,10 @@ export function Composer({ ref, text, compact, loading, showEmptyError, onChange
         onSubmit();
       }}
       className={cn(
-        "composer rounded-surface bg-background-primary p-2 shadow-elevation-2 ring-1 ring-border-tertiary transition-shadow has-[textarea:focus-visible]:ring-2 has-[textarea:focus-visible]:ring-accent",
-        showEmptyError && "ring-2 ring-destructive",
+        "composer rounded-surface bg-background-primary p-2 shadow-elevation-2 ring-1 ring-border-tertiary transition-shadow",
+        showEmptyError
+          ? "ring-2 ring-destructive"
+          : "has-[textarea:focus-visible]:ring-2 has-[textarea:focus-visible]:ring-accent",
       )}
     >
       <div className="flex items-baseline justify-between gap-3 px-4 pt-3">
@@ -63,7 +65,7 @@ export function Composer({ ref, text, compact, loading, showEmptyError, onChange
         )}
       />
       {showEmptyError ? (
-        <p id="transcript-error" role="alert" className="type-body-m px-4 pb-2 text-destructive">
+        <p id="transcript-error" role="alert" className="enter-rich type-body-m px-4 pb-2 text-destructive">
           {ERROR_MESSAGES.EMPTY_TEXT}
         </p>
       ) : null}

@@ -1,22 +1,28 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
 import { ImageResponse } from "next/og";
+
+import { MARK_COLOR, MARK_PATH } from "@/lib/brand";
 
 export const alt = "Summatim";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Latin text only: the built-in font of ImageResponse is not reliable for Cyrillic.
-export default function OpenGraphImage() {
+// Only the wordmark: its font file holds no other letters.
+export default async function OpenGraphImage() {
+  const font = await readFile(join(process.cwd(), "app/fonts/wordmark.ttf"));
+
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", gap: 36, padding: 96, background: "#000c1f", color: "#fff" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-          {[520, 340, 180].map((width) => (
-            <div key={width} style={{ width, height: 30, borderRadius: 15, background: "#66aef5" }} />
-          ))}
-        </div>
-        <div style={{ fontSize: 150, letterSpacing: -5 }}>Summatim</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 44, background: "#000c1f", color: "#fff" }}>
+        <svg viewBox="0 0 32 32" width="180" height="180">
+          <rect width="32" height="32" rx="8" fill={MARK_COLOR} />
+          <path d={MARK_PATH} fill="#fff" />
+        </svg>
+        <div style={{ fontFamily: "Wordmark", fontSize: 160, letterSpacing: -5 }}>Summatim</div>
       </div>
     ),
-    size,
+    { ...size, fonts: [{ name: "Wordmark", data: font, weight: 400 }] },
   );
 }

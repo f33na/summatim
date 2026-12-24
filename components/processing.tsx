@@ -26,10 +26,12 @@ export function Processing() {
   const stage = STAGES.findLast((item) => seconds >= item.after) ?? STAGES[0];
 
   return (
-    <div className="p-6 sm:p-10">
+    <div className="enter-rich p-6 sm:p-10">
       <div className="flex items-baseline justify-between gap-4">
-        <p className="font-display text-2xl tracking-display sm:text-3xl">
-          <TextShimmer key={stage.label}>{stage.label}…</TextShimmer>
+        <p className="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
+          <span key={stage.label} className="enter-rich inline-block">
+            <TextShimmer>{stage.label}…</TextShimmer>
+          </span>
         </p>
         <span aria-hidden="true" className="type-label-m text-text-secondary tabular-nums">
           {seconds} с

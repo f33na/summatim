@@ -1,5 +1,7 @@
 import { Badge } from "@summatim/ui";
 
+import { RESULT_LABELS } from "@/lib/meeting/labels";
+import type { ResultLanguage } from "@/lib/meeting/language";
 import type { Task } from "@/lib/meeting/schema";
 
 const TONES = [
@@ -19,7 +21,10 @@ function tone(name: string): string {
   return TONES[sum % TONES.length];
 }
 
-export function TaskItem({ task: { title, assignee, deadline } }: { task: Task }) {
+export function TaskItem({ task, language }: { task: Task; language: ResultLanguage }) {
+  const { title, assignee, deadline } = task;
+  const labels = RESULT_LABELS[language];
+
   return (
     <li className="flex flex-col gap-2.5 rounded-16 bg-background-tertiary p-4">
       <p className="text-lg leading-snug font-medium">{title}</p>
@@ -30,7 +35,7 @@ export function TaskItem({ task: { title, assignee, deadline } }: { task: Task }
               <span aria-hidden="true" className={`flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${tone(assignee)}`}>
                 {initials(assignee)}
               </span>
-              <span className="sr-only">Исполнитель: </span>
+              <span className="sr-only">{labels.assignee}: </span>
               {assignee}
             </Badge>
           ) : null}
@@ -40,7 +45,7 @@ export function TaskItem({ task: { title, assignee, deadline } }: { task: Task }
                 <rect x="3" y="4.5" width="14" height="12.5" rx="3" />
                 <path d="M3 8.5h14M7 2.5v4M13 2.5v4" />
               </svg>
-              <span className="sr-only">Срок: </span>
+              <span className="sr-only">{labels.dueTitle}: </span>
               {deadline}
             </Badge>
           ) : null}
