@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { POST } from "@/app/api/summarize/route";
-import { buildSystemPrompt } from "@/lib/meeting/prompt";
-import { MAX_TEXT_LENGTH } from "@/lib/meeting/schema";
-import { TIMEOUT_MS } from "@/lib/server/deepseek";
-import { RATE_LIMIT } from "@/lib/server/rate-limit";
+import { POST } from "../../app/api/summarize/route";
+import { buildSystemPrompt } from "@/entities/summary-prompt";
+import { TIMEOUT_MS } from "@/shared/api/llm/server";
+import { RATE_LIMIT } from "@/shared/lib/server";
+
+// Not in the public API of the feature: the test needs only the limit, not the module.
+import { MAX_TEXT_LENGTH } from "@/features/summarize-meeting/model/request";
 
 const fetchMock = vi.fn<typeof fetch>();
 let ip = 0;

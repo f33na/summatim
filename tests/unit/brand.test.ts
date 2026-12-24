@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-import { MARK_COLOR, MARK_PATH } from "@/lib/brand";
+import { MARK_COLOR, MARK_PATH } from "@/shared/config";
 
 describe("favicon", () => {
   it("draws the same mark as the header and the Open Graph image", () => {

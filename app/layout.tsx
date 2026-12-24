@@ -1,6 +1,7 @@
-import { ThemeScript } from "@summatim/ui";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+
+import { ThemeScript } from "@/shared/ui";
 
 import "./globals.css";
 

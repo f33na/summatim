@@ -1,6 +1,5 @@
 @import "tailwindcss";
-@import "@summatim/ui/theme.css";
-@source "../packages/ui/src";
+@import "../src/shared/ui/theme.css";
 
 @layer base {
   :root {

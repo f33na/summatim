@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { buildSystemPrompt, FIXED_PROMPT, LANGUAGE_RULES, PREFERENCES_INTRO, STYLE_RULES } from "@/lib/meeting/prompt";
-import { ANSWER_LANGUAGES, DEFAULT_SETTINGS, SUMMARY_STYLES } from "@/lib/meeting/settings";
+import { buildSystemPrompt, FIXED_PROMPT, LANGUAGE_RULES, PREFERENCES_INTRO, STYLE_RULES } from "@/entities/summary-prompt";
+import { ANSWER_LANGUAGES, DEFAULT_SETTINGS, SUMMARY_STYLES } from "@/entities/settings";
 
 const combos = SUMMARY_STYLES.flatMap((style) => ANSWER_LANGUAGES.map((language) => ({ style, language })));
 

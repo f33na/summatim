@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { ImageResponse } from "next/og";
 
-import { MARK_COLOR, MARK_PATH } from "@/lib/brand";
+import { MARK_COLOR, MARK_PATH } from "@/shared/config";
 
 export const alt = "Summatim";
 export const size = { width: 1200, height: 630 };

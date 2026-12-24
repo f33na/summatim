@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { DEFAULT_SETTINGS, MAX_INSTRUCTIONS_LENGTH, settingsSchema } from "@/lib/meeting/settings";
+import { DEFAULT_SETTINGS, MAX_INSTRUCTIONS_LENGTH, settingsSchema } from "@/entities/settings";
 
 describe("settingsSchema", () => {
   it("fills the defaults and names no model", () => {

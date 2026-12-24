@@ -6,7 +6,7 @@ const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.u
 export default defineConfig({
   resolve: {
     alias: {
-      "@": path("."),
+      "@": path("./src"),
       // Next.js resolves this marker itself; Vitest needs an empty module.
       "server-only": path("./tests/stubs/server-only.ts"),
     },

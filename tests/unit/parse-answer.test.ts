@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { summaryPoints, toMarkdown, toPlainText } from "@/lib/meeting/format";
-import { parseModelAnswer } from "@/lib/server/parse-answer";
+// Deep imports: both helpers are internal to their slices, so no public API exports them.
+import { summaryPoints, toMarkdown, toPlainText } from "@/entities/meeting-summary/lib/format";
+import { parseModelAnswer } from "@/features/summarize-meeting/server/parse-answer";
 
 const task = { title: "Подготовить макет", assignee: "Аня", deadline: null };
 const answer = (value: unknown) => parseModelAnswer(JSON.stringify(value));

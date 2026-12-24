@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { resultLanguage } from "@/lib/meeting/language";
+import { resultLanguage } from "@/entities/meeting-summary";
 
 const task = (title: string, assignee: string | null = null) => ({ title, assignee, deadline: null });
 
